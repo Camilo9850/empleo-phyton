@@ -1,0 +1,10 @@
+# .gitignore
+__pycache__/
+build/
+*.pyc
+*.pyo
+*.pyd
+*.spec
+*.log
+credenciales_guardadas.txt
+pdf/

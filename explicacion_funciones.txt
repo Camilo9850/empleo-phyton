@@ -1,0 +1,133 @@
+# Explicación de funciones y módulos del proyecto
+
+Este archivo describe qué hace cada función principal y qué librerías o técnicas se usaron para implementarla.
+
+---
+
+## app_escritorio.py
+- **Función:** Es la interfaz principal de la aplicación. Permite seleccionar el PDF de la hoja de vida y lanzar la búsqueda en los portales de empleo.
+- **Librerías usadas:** tkinter (interfaz gráfica), scrolledtext (área de texto), filedialog (selección de archivos), messagebox (mensajes emergentes).
+- **Cómo funciona:**
+  - El usuario selecciona su PDF.
+  - Se extraen palabras clave y datos básicos.
+  - El usuario puede buscar en Computrabajo, Indeed, LinkedIn, Elempleo o en todos a la vez.
+
+## computrabajo.py
+- **Función:** Automatiza la búsqueda y postulación en Computrabajo.
+- **Librerías usadas:** selenium (automatización web), tkinter.simpledialog (pedir credenciales), credenciales.py (gestión de credenciales).
+- **Cómo funciona:**
+  - Pide usuario y contraseña (y los guarda).
+  - Abre Computrabajo, inicia sesión y busca empleos usando las palabras clave y ciudades.
+  - Analiza todas las secciones del HTML para encontrar botones de postulación y formularios.
+
+## indeed.py
+- **Función:** Automatiza la búsqueda y postulación en Indeed.
+- **Librerías usadas:** selenium, tkinter.simpledialog, credenciales.py.
+- **Cómo funciona:** Igual que Computrabajo, pero adaptado a Indeed.
+
+## linkedin.py
+- **Función:** Automatiza la búsqueda y postulación en LinkedIn.
+- **Librerías usadas:** selenium, tkinter.simpledialog, credenciales.py.
+- **Cómo funciona:** Igual que Computrabajo, pero adaptado a LinkedIn.
+
+## elempleo.py
+- **Función:** Automatiza la búsqueda y postulación en Elempleo.
+- **Librerías usadas:** selenium, tkinter.simpledialog, credenciales.py.
+- **Cómo funciona:** Igual que Computrabajo, pero adaptado a Elempleo.
+
+## utils.py
+- **Función:** Funciones utilitarias para extraer texto, palabras clave y datos básicos del PDF.
+- **Librerías usadas:** PyPDF2 (lectura de PDF), re (expresiones regulares).
+- **Cómo funciona:**
+  - `extraer_texto_pdf`: Lee y extrae todo el texto del PDF.
+  - `extraer_palabras_clave`: Busca palabras clave y sinónimos en el texto.
+  - `extraer_datos_basicos`: Extrae nombre, email y teléfono del texto.
+
+## credenciales.py
+- **Función:** Guarda y recupera credenciales de usuario para cada portal.
+- **Librerías usadas:** os (gestión de archivos).
+- **Cómo funciona:**
+  - Guarda usuario y contraseña en un archivo txt local.
+  - Recupera la contraseña si ya existe para ese usuario y portal.
+
+---
+
+Cada función está pensada para automatizar y facilitar la búsqueda de empleo, reutilizando credenciales y maximizando la cantidad de ofertas encontradas según tu perfil extraído del PDF.
+
+---
+
+# Explicación de estructuras y ejemplos de código
+
+- **import**: Se usa para importar librerías o módulos, por ejemplo:
+  ```python
+  import os
+  from selenium import webdriver
+  ```
+  Esto permite usar funciones y clases de esos módulos en el código.
+
+- **if ... else**: Se usa para tomar decisiones. Ejemplo:
+  ```python
+  if usuario:
+      password = obtener_credencial('computrabajo', usuario)
+  else:
+      print("No se ingresó usuario")
+  ```
+  Aquí, si hay usuario, busca la contraseña; si no, muestra un mensaje.
+
+- **while**: Se usa para repetir un bloque de código mientras una condición sea verdadera. Ejemplo:
+  ```python
+  while True:
+      resp = messagebox.askyesno("Confirmar", "¿Ya iniciaste sesión?")
+      if resp:
+          break
+  ```
+  Esto pregunta al usuario hasta que confirme y luego sale del ciclo con `break`.
+
+- **break**: Se usa para salir de un ciclo (while o for) antes de que termine normalmente.
+
+- **for ... in ...**: Se usa para recorrer listas o secuencias. Ejemplo:
+  ```python
+  for palabra in palabras:
+      print(palabra)
+  ```
+  Esto imprime cada palabra extraída del PDF.
+
+- **try ... except**: Se usa para manejar errores y evitar que el programa se detenga si ocurre una excepción. Ejemplo:
+  ```python
+  try:
+      driver.get(url)
+  except Exception as e:
+      print("Error al abrir la página:", e)
+  ```
+
+- **Funciones**: Se definen con `def` y permiten reutilizar código. Ejemplo:
+  ```python
+  def extraer_texto_pdf(ruta_pdf):
+      # ...
+      return texto
+  ```
+
+Estas estructuras se usan en todo el proyecto para controlar el flujo, manejar errores, interactuar con el usuario y automatizar tareas.
+
+---
+
+# ¿Dónde y cómo se guarda la información?
+
+- **Resultados de búsqueda:**
+  - Los resultados de las ofertas encontradas se almacenan en una lista llamada `resultados` dentro de cada función de portal (por ejemplo, en `buscar_empleos_computrabajo`).
+  - Al final de la búsqueda, estos resultados se muestran en la interfaz y también pueden guardarse en un archivo Excel (esto se puede agregar fácilmente usando openpyxl).
+
+- **Credenciales de usuario:**
+  - Se guardan en el archivo `credenciales_guardadas.txt` usando las funciones `guardar_credencial` y `obtener_credencial` del módulo `credenciales.py`.
+  - Cada vez que ingresas usuario y contraseña para un portal, se almacena una línea en ese archivo con el formato: `portal|usuario|contraseña`.
+
+- **Datos extraídos del PDF:**
+  - Se extraen usando las funciones `extraer_texto_pdf`, `extraer_palabras_clave` y `extraer_datos_basicos` de `utils.py`.
+  - Estos datos se mantienen en memoria (variables globales) mientras la app está abierta y se usan para buscar empleos y rellenar formularios.
+
+- **Explicación de funciones usadas para guardar:**
+  - `guardar_credencial(portal, usuario, password)`: Guarda las credenciales en el archivo txt.
+  - `obtener_credencial(portal, usuario)`: Recupera la contraseña del archivo txt si ya existe.
+  - `buscar_empleos_computrabajo`, `buscar_empleos_indeed`, etc.: Guardan los resultados de búsqueda en la lista `resultados`.
+
+Si quieres guardar los resultados en un archivo Excel o txt automáticamente, se puede agregar una función extra para exportar la lista `resultados` al formato que prefieras.

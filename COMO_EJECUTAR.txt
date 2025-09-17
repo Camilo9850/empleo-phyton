@@ -1,0 +1,63 @@
+# Instrucciones para ejecutar y empaquetar la app de escritorio
+
+1. Instalar Python (si no lo tienes):
+   https://www.python.org/downloads/
+
+2. Instalar dependencias necesarias:
+   
+   ```powershell
+   pip install selenium openpyxl PyPDF2
+   ```
+
+3. Descargar ChromeDriver y ubicarlo en la ruta:
+   C:\Users\camilo9850\Downloads\chromedriver-win64\chromedriver-win64\chromedriver.exe
+   (Debe coincidir con la ruta en el script)
+
+4. Ejecutar la app desde el código fuente:
+   
+   ```powershell
+   python app_escritorio.py
+   ```
+   o (si tienes varias versiones de Python):
+   ```powershell
+   C:/Users/camilo9850/AppData/Local/Programs/Python/Python313/python3.13t.exe app_escritorio.py
+   ```
+
+5. Para crear el ejecutable (.exe) instalable:
+   
+   - Instala PyInstaller:
+     ```powershell
+     pip install pyinstaller
+     ```
+   - Genera el ejecutable:
+     ```powershell
+     pyinstaller --onefile --windowed app_escritorio.py
+     ```
+   - El archivo final estará en la carpeta `dist`:
+     ```powershell
+     "C:\Users\camilo9850\Downloads\buscando empleo\dist\app_escritorio.exe"
+     ```
+
+6. (Opcional) Para personalizar el ícono del .exe:
+   - Descarga o crea un archivo .ico y colócalo en la carpeta del proyecto.
+   - Ejecuta:
+     ```powershell
+     pyinstaller --onefile --windowed --icon=icono_app.ico app_escritorio.py
+     ```
+
+7. (Opcional) Para crear un instalador:
+   - Usa Inno Setup o NSIS y selecciona el .exe generado en `dist`.
+
+---
+
+Cualquier duda, puedes volver a consultar estos pasos.
+
+pip install openpyxl
+
+python app_escritorio.py
+
+
+pip install PyPDF2
+C:/Users/camilo9850/AppData/Local/Programs/Python/Python313/python3.13t.exe -m pip install PyPDF2
+
+python app_escritorio.py
